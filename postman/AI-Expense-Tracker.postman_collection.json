@@ -1,0 +1,22 @@
+{
+  "info": {
+    "name": "AI Expense Tracker - Ollama + MongoDB",
+    "description": "API tests for parsing, confirming, listing, editing, summarizing and deleting expenses.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:5000" },
+    { "key": "userId", "value": "USER001" },
+    { "key": "expenseId", "value": "PASTE_EXPENSE_OBJECT_ID_HERE" }
+  ],
+  "item": [
+    { "name": "1 - Health check", "request": { "method": "GET", "url": "{{baseUrl}}/" } },
+    { "name": "2 - Parse expense (preview only)", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"user_id\": \"{{userId}}\",\n  \"sentence\": \"I spent 250 rupees on lunch today\"\n}" }, "url": "{{baseUrl}}/expenses/parse" } },
+    { "name": "3 - Confirm and save expense", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"user_id\": \"{{userId}}\",\n  \"amount\": 250,\n  \"category\": \"Food\",\n  \"description\": \"Lunch\",\n  \"date\": \"2026-12-29\"\n}" }, "url": "{{baseUrl}}/expenses" } },
+    { "name": "4 - Get all expenses", "request": { "method": "GET", "url": "{{baseUrl}}/expenses?user_id={{userId}}" } },
+    { "name": "5 - Get one expense", "request": { "method": "GET", "url": "{{baseUrl}}/expenses/{{expenseId}}?user_id={{userId}}" } },
+    { "name": "6 - Update expense", "request": { "method": "PUT", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"user_id\": \"{{userId}}\",\n  \"amount\": 300,\n  \"category\": \"Food\",\n  \"description\": \"Lunch and snacks\",\n  \"date\": \"2026-12-29\"\n}" }, "url": "{{baseUrl}}/expenses/{{expenseId}}" } },
+    { "name": "7 - Monthly summary", "request": { "method": "GET", "url": "{{baseUrl}}/expenses/summary?user_id={{userId}}&month=12&year=2026" } },
+    { "name": "8 - Delete expense", "request": { "method": "DELETE", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"user_id\": \"{{userId}}\"\n}" }, "url": "{{baseUrl}}/expenses/{{expenseId}}" } }
+  ]
+}
